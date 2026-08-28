@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Relatório semanal da operação da Plaka Acessórios pela V4 — resultados, entregas concluídas, em produção e próximos passos.">
+<title>Relatório Semanal — Plaka Acessórios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Syne:wght@600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ V4 identity — tema escuro único (mundo de marca) ============ */
+:root{
+  --bg:#0A0A0B; --bg-grad:linear-gradient(150deg,#0c0c0e 0%,#150406 100%);
+  --surface:#121214; --surface-2:#191920; --surface-3:#202028;
+  --border:#26262b; --border-2:#33333a;
+  --red:#E50914; --red-dim:rgba(229,9,20,.12); --red-border:rgba(229,9,20,.34);
+  --text:#F2F2F3; --muted:#9A9AA2; --dim:#5A5A62;
+  --green:#26C281; --green-dim:rgba(38,194,129,.12); --green-border:rgba(38,194,129,.30);
+  --amber:#F5A623; --amber-dim:rgba(245,166,35,.12); --amber-border:rgba(245,166,35,.30);
+  --blue:#4C8DFF; --blue-dim:rgba(76,141,255,.12); --blue-border:rgba(76,141,255,.30);
+  --r:10px; --r-sm:5px;
+  --display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  --head:'Syne','Trebuchet MS',sans-serif;
+  --body:'Karla','Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--body);
+  font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(18px,4vw,44px) 72px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ Barra do topo ============ */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg-grad);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1000px;margin:0 auto;padding:22px clamp(18px,4vw,44px) 0}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.v4{background:var(--red);color:#fff;font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.09em;padding:3px 9px;border-radius:3px;line-height:1}
+.brand-label{font-family:var(--head);font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:16px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,46px);line-height:.95;letter-spacing:-.01em}
+.period{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border-2);border-radius:100px;padding:5px 12px}
+.tabs{display:flex;gap:4px}
+.tab{appearance:none;background:transparent;border:0;cursor:pointer;font-family:var(--head);font-weight:800;font-size:13.5px;letter-spacing:.02em;color:var(--dim);padding:12px 4px;margin-right:26px;position:relative;transition:color .18s}
+.tab:hover{color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab[aria-selected="true"]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);border-radius:3px 3px 0 0}
+
+/* ============ Painéis ============ */
+.panel[hidden]{display:none}
+.panel{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ============ Cabeçalhos de seção ============ */
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+section:last-child{border-bottom:0}
+.sh{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.sn{font-family:var(--display);font-weight:900;font-size:48px;line-height:.8;color:var(--red);opacity:.24;min-width:52px;text-align:right;letter-spacing:-1px}
+.sey{font-family:var(--head);font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.st{font-family:var(--head);font-weight:800;font-size:22px;line-height:1.14}
+.sd{font-size:14px;color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* ============ Cartões de número ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--green);border-radius:var(--r);padding:17px 18px}
+.stat.b{border-top-color:var(--blue)}
+.stat-label{font-family:var(--head);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.stat-num{font-family:var(--display);font-weight:900;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.stat-num.green{color:var(--green)} .stat-num.blue{color:var(--blue)}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.bdg{display:inline-flex;align-items:center;font-family:var(--head);font-size:10px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:var(--r-sm);margin-top:9px;border:1px solid}
+.bdg.g{background:var(--green-dim);color:var(--green);border-color:var(--green-border)}
+.bdg.b{background:var(--blue-dim);color:var(--blue);border-color:var(--blue-border)}
+
+/* ============ Cards ============ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
+.card.green{border-top:3px solid var(--green)} .card.blue{border-top:3px solid var(--blue)}
+.card.amber{border-top:3px solid var(--amber)} .card.red{border-top:3px solid var(--red)}
+.qlabel{font-family:var(--head);font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.qtext{font-size:14px;color:var(--muted)}
+.qtext b{color:var(--text)}
+
+/* ============ Tabela ============ */
+.twrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th{font-family:var(--head);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:11px;text-align:left;border-bottom:1px solid var(--border-2)}
+td{padding:12px 11px;border-bottom:1px solid var(--border);color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.strong{color:var(--text);font-weight:700}
+td.num{font-family:var(--display);font-weight:700;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+td.g{color:var(--green)}
+tr.hi td{background:var(--green-dim)}
+.note{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:var(--r-sm);padding:14px 17px;font-size:13.5px;color:var(--muted);margin-top:16px}
+.note b{color:var(--text)}
+
+/* ============ Itens de lista (painel completo) ============ */
+.list{display:flex;flex-direction:column;gap:9px}
+.ii{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;background:var(--surface-3);border:1px solid var(--border-2)}
+.ic.g{background:var(--green-dim);border-color:var(--green-border)}
+.ic.a{background:var(--amber-dim);border-color:var(--amber-border)}
+.ic.b{background:var(--blue-dim);border-color:var(--blue-border)}
+.it{font-family:var(--head);font-size:13.5px;font-weight:700;margin-bottom:3px}
+.id{font-size:13.3px;color:var(--muted);line-height:1.55}
+.id b{color:var(--text)}
+.ev{display:inline-flex;align-items:center;font-family:var(--head);font-weight:700;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:var(--r-sm);padding:3px 8px;margin-top:7px;border:1px solid}
+.ev.g{color:var(--green);background:var(--green-dim);border-color:var(--green-border)}
+.ev.a{color:var(--amber);background:var(--amber-dim);border-color:var(--amber-border)}
+.ev.b{color:var(--blue);background:var(--blue-dim);border-color:var(--blue-border)}
+
+/* ============ Aba Resumo ============ */
+.resumo-hero{padding:38px 0 30px;border-bottom:1px solid var(--border)}
+.resumo-kicker{font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.resumo-kicker::before{content:'';width:22px;height:2px;background:var(--red)}
+.resumo-hero p{font-size:15.5px;color:var(--muted);max-width:64ch}
+.resumo-hero p b{color:var(--text)}
+.jump{margin-top:22px;appearance:none;background:var(--red-dim);border:1px solid var(--red-border);color:var(--text);font-family:var(--head);font-weight:700;font-size:13px;padding:10px 18px;border-radius:100px;cursor:pointer;transition:background .18s}
+.jump:hover{background:rgba(229,9,20,.2)}
+.sum h3{font-family:var(--head);font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.sum h3::before{content:'';width:16px;height:2px;background:currentColor;flex-shrink:0}
+.sum h3.g{color:var(--green)} .sum h3.a{color:var(--amber)} .sum h3.b{color:var(--blue)} .sum h3.r{color:var(--red)}
+.sum ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sum li{position:relative;padding-left:17px;font-size:13.3px;color:var(--muted);line-height:1.5}
+.sum li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--border-2)}
+.sum ul.g li::before{background:var(--green)} .sum ul.a li::before{background:var(--amber)} .sum ul.b li::before{background:var(--blue)}
+.sum li b{color:var(--text)}
+
+/* ============ Bloco de fecho ============ */
+.close{background:linear-gradient(150deg,#121214 0%,#170406 100%);border:1px solid var(--red-border);border-radius:var(--r);padding:24px 26px;margin-top:32px}
+.close .ct{font-family:var(--head);font-weight:800;font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.close .ct::before{content:'';width:20px;height:2px;background:var(--red)}
+.close p{font-size:14px;color:var(--muted);margin-bottom:10px}
+.close p:last-child{margin-bottom:0}
+.close p b{color:var(--text)}
+.foot{padding:26px 0 0;font-size:11px;color:var(--dim);line-height:1.8;text-align:center}
+
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .sn{font-size:36px;min-width:40px}
+  .tab{margin-right:16px}
+}
+@media(max-width:440px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="v4">V4</span><span class="brand-label">Company · Customer Success · Relatório Semanal</span></div>
+    <div class="title-row">
+      <h1>Plaka Acessórios</h1>
+      <span class="period">1ª edição · 14–28 ago 2026</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Visões do relatório">
+      <button class="tab" id="tab-resumo" role="tab" aria-selected="true" aria-controls="panel-resumo">Resumo Semanal</button>
+      <button class="tab" id="tab-completo" role="tab" aria-selected="false" aria-controls="panel-completo" tabindex="-1">Painel Completo</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============================ RESUMO ============================ -->
+  <div class="panel" id="panel-resumo" role="tabpanel" aria-labelledby="tab-resumo">
+
+    <div class="resumo-hero">
+      <div class="resumo-kicker">A semana em uma tela</div>
+      <p>O tráfego segue <b>melhorando mês a mês</b> e as frentes que você priorizou — <b>carrinho abandonado, cashback, e-mail marketing e identidade visual</b> — estão todas ativas e avançando em paralelo.</p>
+    </div>
+
+    <div class="stats" style="margin-top:26px">
+      <div class="stat"><div class="stat-label">ROAS Meta · últ. 10 dias</div><div class="stat-num green">3,78</div><div class="stat-sub">vs 2,06 no mês de julho · meta 2,5</div><span class="bdg g">+83%</span></div>
+      <div class="stat"><div class="stat-label">ROAS Meta · agosto (em curso)</div><div class="stat-num green">2,46</div><div class="stat-sub">01 a 27/08 · vs 2,06 em julho</div><span class="bdg g">+20%</span></div>
+      <div class="stat"><div class="stat-label">Receita Meta · agosto</div><div class="stat-num">R$ 222 mil</div><div class="stat-sub">só até 27/08 — já quase o mês inteiro de julho (R$ 224 mil)</div></div>
+      <div class="stat b"><div class="stat-label">CTR Meta · últ. 10 dias</div><div class="stat-num blue">1,76%</div><div class="stat-sub">vs 1,12% em julho</div><span class="bdg b">engajamento em alta</span></div>
+    </div>
+
+    <div class="twrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Meta Ads</th><th>Investimento</th><th>ROAS</th><th>Compras</th><th>CTR</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Julho — completo</td><td class="num">R$ 108.836</td><td class="num">2,06</td><td class="num">1.002</td><td class="num">1,12%</td></tr>
+          <tr><td class="strong">Agosto — 01 a 27 (mês em curso)</td><td class="num">R$ 90.200</td><td class="num">2,46</td><td class="num">947</td><td class="num">1,44%</td></tr>
+          <tr class="hi"><td class="strong">Últimos 10 dias — 18–27/08</td><td class="num">R$ 17.267</td><td class="num g">3,78</td><td class="num">274</td><td class="num g">1,76%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sum">
+      <h3 class="g">Resultados que já apareceram</h3>
+      <ul class="g">
+        <li>ROAS do Meta em <b>3,78</b> nos últimos 10 dias (meta 2,5) e em <b>2,46</b> no mês de agosto (ainda em curso), contra 2,06 em julho — CTR subindo junto (1,12% → 1,76%).</li>
+        <li>As campanhas recentes de <b>e-mail marketing</b> registraram <b>+12% de faturamento</b>.</li>
+        <li><b>Carrinho abandonado</b> é hoje o melhor canal de recuperação de vendas do e-mail; a campanha paga de carrinho no Meta rodou a <b>ROAS 4,10</b> nos últimos 10 dias.</li>
+        <li>No Meta, as principais campanhas de venda rodaram com <b>ROAS entre 3,6 e 5,9</b> nos últimos 10 dias (a melhor a 5,85, CTR 2,42%).</li>
+        <li>Catálogo do TikTok reorganizado por categoria — fim do "All Products" e do produto irrelevante no anúncio.</li>
+        <li><b>Google Ads</b> segue como o canal de maior retorno da conta e ainda o menos explorado — entra agora na fila de auditoria e escala.</li>
+      </ul>
+
+      <h3 class="g">Concluído · 14–28/08</h3>
+      <ul class="g">
+        <li>Régua de <b>carrinho abandonado de 5 e-mails</b> — copy e estrutura finalizadas (substitui os 3 lembretes atuais por uma sequência com descontos progressivos).</li>
+        <li><b>Cupom exclusivo por cliente</b> (CPF) definido para o carrinho abandonado, no lugar do cupom genérico.</li>
+        <li>E-mail de <b>cross-sell</b> — arte e copy refeitas a partir do seu feedback e reaprovadas.</li>
+        <li>Reunião de <b>alinhamento visual</b> com o time da Plaka realizada.</li>
+        <li>Processo de <b>briefing de e-mail padronizado</b> + ritmo sexta → segunda/quinta, em uso.</li>
+        <li>Criativos no ar: estáticos e campanha de catálogo no TikTok, criativos do grupo.</li>
+        <li>Campanhas de <b>clientes fiéis/inativos</b> e de <b>reconhecimento do novo showroom</b> publicadas.</li>
+        <li>Segmentos <b>RFM</b> da base subidos na Nuvemshop.</li>
+        <li>Conformidade no <b>TikTok Shop</b> resolvida.</li>
+        <li><b>Relatório de investimento</b> do período enviado.</li>
+        <li>Verba de Meta e TikTok acompanhada diariamente contra o pace combinado.</li>
+      </ul>
+
+      <h3 class="a">Em produção agora</h3>
+      <ul class="a">
+        <li>Configuração do fluxo de <b>carrinho abandonado (5 etapas)</b> no Nuvem Marketing — timing (de ~18h para ~4 dias) + cupom automático.</li>
+        <li>Fluxo da <b>raspadinha (cashback)</b>: 2 e-mails (D+30 e D+40) + 4 faixas por valor de compra.</li>
+        <li><b>E-mails de cross-sell por categoria</b> (chokers, complementares) — montados, em revisão final.</li>
+        <li><b>E-mail de lançamento da Coleção 6 Anos</b> — em preparação.</li>
+        <li><b>Planejamento dos fluxos de e-mail</b> (carrinho + raspadinha) para a sua validação — em finalização.</li>
+        <li><b>Manual de Identidade Visual</b> da marca — rege toda a criação e acelera a produção.</li>
+        <li><b>Backlog de e-mails + calendário sazonal</b> com 2 promoções semanais.</li>
+        <li><b>5 criativos estáticos de best sellers</b> para o Meta — finalizados, em revisão.</li>
+        <li><b>Rotina diária de otimização</b> Meta + TikTok — rodando todo dia útil.</li>
+        <li><b>Relatório de desempenho dos vídeos de influenciadoras</b> (nome, investido, retorno).</li>
+        <li>Verificação de idade das afiliadas no TikTok — com o consultor do canal.</li>
+      </ul>
+
+      <h3 class="b">Próximos passos</h3>
+      <ul class="b">
+        <li>Ativar o fluxo de <b>carrinho abandonado de 5 etapas</b> (após validação).</li>
+        <li>Ativar a automação da <b>raspadinha / cashback</b>.</li>
+        <li>Aprovar o <b>Manual de Identidade Visual</b> → liga o SLA de 72h para conteúdo de e-mail.</li>
+        <li>Rodar <b>2 campanhas promocionais por semana</b> (segunda e quinta).</li>
+        <li><b>Auditar e escalar o Google Ads</b> — Search e Google Shopping por categoria.</li>
+        <li>Refazer a <b>Performance Max</b> do Google + otimizar o Merchant Center.</li>
+        <li><b>Expansão de público</b> no Meta + TikTok após afinar o público atual.</li>
+      </ul>
+
+      <h3 class="a">Com a Plaka — o que destrava as entregas</h3>
+      <ul class="a">
+        <li><b>Definir as 2 campanhas promocionais da semana</b> (cupom, brinde ou flash sale) — primeira leva até <b>31/08</b>.</li>
+        <li>Validar o <b>planejamento dos fluxos de e-mail</b> (carrinho + raspadinha).</li>
+        <li>Aprovar o <b>Manual de Identidade Visual</b>.</li>
+        <li>Enviar os <b>temas de e-mail marketing</b> da semana.</li>
+        <li>Confirmar a chegada das <b>raspadinhas físicas</b>.</li>
+        <li>Revisar a lista de anúncios do <b>TikTok Shop</b> (remover vídeos com menores).</li>
+      </ul>
+    </div>
+
+    <button class="jump" id="jump-completo" type="button">Abrir painel completo &nbsp;→</button>
+  </div>
+
+  <!-- ============================ PAINEL COMPLETO ============================ -->
+  <div class="panel" id="panel-completo" role="tabpanel" aria-labelledby="tab-completo" hidden>
+
+    <section>
+      <div class="sh"><div class="sn">00</div><div>
+        <div class="sey">Leitura rápida</div>
+        <div class="st">Onde a operação está</div>
+        <div class="sd">Cinco frentes rodando em paralelo: tráfego pago (Meta, TikTok e Google), e-mail marketing, funil de carrinho abandonado, cashback e identidade visual da marca.</div>
+      </div></div>
+      <div class="g2">
+        <div class="card green"><div class="qlabel" style="color:var(--green)">Tração no tráfego</div><div class="qtext">O <b>ROAS do Meta está acima da meta contratada</b> na janela recente — 3,78 nos últimos 10 dias contra meta de 2,5. No mês de agosto (ainda em curso) o ROAS está em 2,46, ante 2,06 em julho.</div></div>
+        <div class="card green"><div class="qlabel" style="color:var(--green)">Recuperação de vendas</div><div class="qtext">O funil de <b>carrinho abandonado</b> é hoje o melhor canal de recuperação de vendas do e-mail — e está sendo ampliado de <b>3 para 5 etapas</b>, com cupom exclusivo por cliente.</div></div>
+        <div class="card blue"><div class="qlabel" style="color:var(--blue)">Em construção nesta quinzena</div><div class="qtext">Automações de <b>carrinho (5 etapas)</b> e <b>cashback / raspadinha</b>, mais o <b>Manual de Identidade Visual</b> da marca — as três em produção.</div></div>
+        <div class="card amber"><div class="qlabel" style="color:var(--amber)">Ritmo novo de e-mail</div><div class="qtext"><b>2 disparos por semana</b> (segunda e quinta) com <b>briefing fechado toda sexta</b> — processo já em operação.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><div class="sn">01</div><div>
+        <div class="sey">Quick wins do período</div>
+        <div class="st">Resultados que já apareceram</div>
+        <div class="sd">Números de Meta Ads apurados na conta. Tendência de melhora consistente mês a mês, com a verba sendo lida de forma mais eficiente.</div>
+      </div></div>
+      <div class="stats" style="margin-bottom:20px">
+        <div class="stat"><div class="stat-label">ROAS Meta · últ. 10 dias</div><div class="stat-num green">3,78</div><div class="stat-sub">vs 2,06 no mês de julho</div><span class="bdg g">+83% de retorno</span></div>
+        <div class="stat"><div class="stat-label">ROAS Meta · agosto (em curso)</div><div class="stat-num green">2,46</div><div class="stat-sub">01 a 27/08 · vs 2,06 em julho</div><span class="bdg g">+20%</span></div>
+        <div class="stat"><div class="stat-label">Receita Meta · agosto</div><div class="stat-num">R$ 222 mil</div><div class="stat-sub">só até 27/08 — já quase o mês inteiro de julho (R$ 224 mil)</div></div>
+        <div class="stat b"><div class="stat-label">CTR Meta · últ. 10 dias</div><div class="stat-num blue">1,76%</div><div class="stat-sub">vs 1,12% em julho</div><span class="bdg b">engajamento em alta</span></div>
+      </div>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Período (Meta Ads)</th><th>Investimento</th><th>ROAS</th><th>Compras</th><th>CTR</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Julho — mês completo</td><td class="num">R$ 108.836</td><td class="num">2,06</td><td class="num">1.002</td><td class="num">1,12%</td></tr>
+            <tr><td class="strong">Agosto — 01 a 27 (mês em curso)</td><td class="num">R$ 90.200</td><td class="num">2,46</td><td class="num">947</td><td class="num">1,44%</td></tr>
+            <tr class="hi"><td class="strong">Últimos 10 dias — 18 a 27/08</td><td class="num">R$ 17.267</td><td class="num g">3,78</td><td class="num">274</td><td class="num g">1,76%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">📌 O ROAS vem subindo à medida que a leitura de <b>verba × público</b> da conta foi ajustada. A meta contratada (<b>2,5</b>) está sendo superada na janela mais recente, e o CTR crescente mostra que os criativos novos estão engajando melhor. Agosto ainda está em curso — os números do mês são parciais (até 27/08).</div>
+      <div class="list" style="margin-top:20px">
+        <div class="ii"><div class="ic g">🛒</div><div><div class="it">Carrinho abandonado — melhor canal de recuperação do e-mail</div><div class="id">É de longe o melhor funil de recuperação de vendas do e-mail da Plaka. No Meta, a campanha paga de remarketing de carrinho rodou a <b>ROAS 4,10</b> nos últimos 10 dias. É a base que estamos ampliando de 3 para 5 e-mails.</div></div></div>
+        <div class="ii"><div class="ic b">🔍</div><div><div class="it">Google Ads — canal de maior retorno da conta</div><div class="id">Segue como o canal de <b>maior retorno</b> e ainda o <b>menos explorado</b>. Entra agora na fila de auditoria e escala.</div></div></div>
+        <div class="ii"><div class="ic g">🏆</div><div><div class="it">Campanhas campeãs no Meta (últimos 10 dias)</div><div class="id">As principais campanhas de venda rodaram com <b>ROAS entre 3,6 e 5,9</b> — a melhor a <b>5,85</b>, com CTR de 2,42%. A campanha de maior volume (mais cliques e verba) ficou em ROAS 3,64.</div></div></div>
+        <div class="ii"><div class="ic g">🗂️</div><div><div class="it">Catálogo do TikTok reorganizado por categoria</div><div class="id">Colares, brincos, pulseiras e mixers passaram a ter catálogo próprio. O catálogo geral "All Products" foi desativado — acabou a exibição de produto irrelevante dentro do anúncio.</div></div></div>
+        <div class="ii"><div class="ic g">📈</div><div><div class="it">TikTok Shop — foco em produtos de entrada</div><div class="id">O deslocamento para itens de ticket menor (anéis cravejados, chokers) elevou o <b>volume de pedidos</b> do canal.</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><div class="sn">02</div><div>
+        <div class="sey">14 a 28/08/2026</div>
+        <div class="st">O que foi concluído</div>
+        <div class="sd">Entregas fechadas no período, conectadas às prioridades levantadas nos check-ins de 17 e 24 de agosto.</div>
+      </div></div>
+      <div class="list">
+        <div class="ii"><div class="ic g">📧</div><div><div class="it">Régua de carrinho abandonado — 5 e-mails</div><div class="id">Copy e estrutura das 5 etapas finalizadas, substituindo os 3 lembretes atuais por uma sequência com descontos progressivos. A configuração do fluxo no Nuvem Marketing segue em andamento.</div><span class="ev g">Copy concluída</span></div></div>
+        <div class="ii"><div class="ic g">🎟️</div><div><div class="it">Cupom exclusivo por cliente definido</div><div class="id">O carrinho abandonado passa a gerar um cupom único por cadastro (CPF), no lugar do cupom genérico — mais controle e menos risco de vazamento.</div><span class="ev g">Definido</span></div></div>
+        <div class="ii"><div class="ic g">🎨</div><div><div class="it">E-mail de cross-sell — arte e copy refeitas</div><div class="id">Revisão feita a partir do seu feedback (desconto em destaque, tom do texto, seleção de imagens) e reaprovada para disparo.</div><span class="ev g">Aprovado</span></div></div>
+        <div class="ii"><div class="ic g">🖌️</div><div><div class="it">Alinhamento visual com o time da Plaka</div><div class="id">Reunião realizada com as meninas da Plaka para mapear o estilo dos e-mails a partir das redes da marca.</div><span class="ev g">Concluído</span></div></div>
+        <div class="ii"><div class="ic g">📋</div><div><div class="it">Processo de briefing de e-mail padronizado</div><div class="id">Checklist fixo (objetivo, assunto, links, cupom, conteúdo) e fluxo <b>briefing na sexta → disparos na segunda e na quinta</b> — já em uso.</div><span class="ev g">Em uso</span></div></div>
+        <div class="ii"><div class="ic g">🎬</div><div><div class="it">Criativos no ar</div><div class="id">Criativos estáticos no TikTok, campanha de catálogo no TikTok e os criativos solicitados pelo grupo — todos publicados.</div><span class="ev g">No ar</span></div></div>
+        <div class="ii"><div class="ic g">👥</div><div><div class="it">Campanhas de base e de reconhecimento</div><div class="id">Campanha de clientes fiéis e inativos e campanha de reconhecimento do novo showroom — publicadas.</div><span class="ev g">No ar</span></div></div>
+        <div class="ii"><div class="ic g">🧩</div><div><div class="it">Segmentos RFM da base subidos na Nuvemshop</div><div class="id">Base segmentada por recência, frequência e valor — habilita e-mails e campanhas por perfil de cliente.</div><span class="ev g">Concluído</span></div></div>
+        <div class="ii"><div class="ic g">✅</div><div><div class="it">Conformidade no TikTok Shop</div><div class="id">Vídeos fora da política da plataforma foram removidos imediatamente da ferramenta de vendas.</div><span class="ev g">Resolvido</span></div></div>
+        <div class="ii"><div class="ic g">💰</div><div><div class="it">Gestão de verba e relatório de investimento</div><div class="id">Investimento de Meta e TikTok acompanhado diariamente contra o pace combinado; relatório de investimento do período enviado.</div><span class="ev g">No ritmo</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><div class="sn">03</div><div>
+        <div class="sey">Em produção agora</div>
+        <div class="st">O que está sendo feito</div>
+        <div class="sd">Frentes abertas nesta semana — a maior parte concentrada nas automações de e-mail e na base visual da marca.</div>
+      </div></div>
+      <div class="list">
+        <div class="ii"><div class="ic a">⚙️</div><div><div class="it">Configuração do fluxo de carrinho abandonado (5 etapas)</div><div class="id">Montagem no Nuvem Marketing: ajuste do timing dos disparos (de ~18h para ~4 dias) e do gerador de cupom automático.</div><span class="ev a">Em produção</span></div></div>
+        <div class="ii"><div class="ic a">🎟️</div><div><div class="it">Fluxo da raspadinha (cashback)</div><div class="id">Os 2 e-mails da automação — lembrete em D+30 e última chamada em D+40 — e as 4 faixas de recompensa por valor de compra.</div><span class="ev a">Em produção</span></div></div>
+        <div class="ii"><div class="ic a">🎨</div><div><div class="it">E-mails de cross-sell por categoria</div><div class="id">Modelos de venda cruzada para chokers e para produtos complementares — montados, em revisão final antes do disparo.</div><span class="ev a">Em revisão</span></div></div>
+        <div class="ii"><div class="ic a">🚀</div><div><div class="it">E-mail de lançamento — Coleção 6 Anos</div><div class="id">Peça em preparação para entrar no calendário de disparos.</div><span class="ev a">Em preparação</span></div></div>
+        <div class="ii"><div class="ic a">📄</div><div><div class="it">Planejamento dos fluxos de e-mail para sua validação</div><div class="id">Documento com carrinho abandonado + raspadinha detalhados, para aprovação antes de ligar as automações.</div><span class="ev a">Em finalização</span></div></div>
+        <div class="ii"><div class="ic a">📘</div><div><div class="it">Manual de Identidade Visual da marca</div><div class="id">Documento que rege <b>toda a criação</b> da Plaka — criativos de Meta e TikTok, e-mail, landing pages e peças sazonais. É o que garante consistência e produção rápida.</div><span class="ev a">Em produção</span></div></div>
+        <div class="ii"><div class="ic a">🗓️</div><div><div class="it">Backlog de e-mails + calendário sazonal</div><div class="id">Fila de e-mails da semana e calendário com 2 promoções semanais planejadas com antecedência, por categoria (flash sale, lançamento, cross-sell, sazonal).</div><span class="ev a">Em produção</span></div></div>
+        <div class="ii"><div class="ic a">🖼️</div><div><div class="it">5 criativos estáticos de best sellers para o Meta</div><div class="id">Peças novas dos produtos de melhor venda para abastecer a campanha de escala — finalizadas, em revisão.</div><span class="ev a">Em revisão</span></div></div>
+        <div class="ii"><div class="ic g">🔁</div><div><div class="it">Rotina diária de otimização (Meta + TikTok)</div><div class="id">Rotina formalizada de checagem de saldo, ROAS vs. meta, volume de criativos e alocação de verba — rodando todo dia útil.</div><span class="ev g">Rodando</span></div></div>
+        <div class="ii"><div class="ic a">🎥</div><div><div class="it">Relatório de desempenho dos vídeos de influenciadoras</div><div class="id">Planilha por vídeo — nome da influenciadora, valor investido e retorno — ordenada por resultado, para dar visibilidade de cada peça enviada.</div><span class="ev a">Em produção</span></div></div>
+        <div class="ii"><div class="ic b">🔎</div><div><div class="it">Verificação de idade das afiliadas no TikTok</div><div class="id">Em confirmação com o consultor do canal, para regularizar quem anuncia no TikTok Shopping.</div><span class="ev b">Em verificação</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><div class="sn">04</div><div>
+        <div class="sey">Sequência</div>
+        <div class="st">Próximos passos</div>
+        <div class="sd">O que entra em ação assim que as validações e aprovações forem concluídas.</div>
+      </div></div>
+      <div class="g2">
+        <div class="list">
+          <div class="ii"><div class="ic b">▶️</div><div><div class="it">Ativar o fluxo de carrinho abandonado de 5 etapas</div><div class="id">Logo após a sua validação do planejamento.</div></div></div>
+          <div class="ii"><div class="ic b">▶️</div><div><div class="it">Ativar a automação da raspadinha / cashback</div><div class="id">Com as 4 faixas e os 2 e-mails da régua.</div></div></div>
+          <div class="ii"><div class="ic b">✅</div><div><div class="it">Aprovar o Manual de Identidade Visual</div><div class="id">A aprovação liga o SLA de 72h úteis para conteúdo de e-mail.</div></div></div>
+          <div class="ii"><div class="ic b">📨</div><div><div class="it">Rodar 2 campanhas promocionais por semana</div><div class="id">Segunda e quinta, no ritmo de briefing fechado toda sexta.</div></div></div>
+        </div>
+        <div class="list">
+          <div class="ii"><div class="ic b">🔍</div><div><div class="it">Auditar e escalar o Google Ads</div><div class="id">Canal de maior retorno — organizar Search e estruturar o Google Shopping por categoria.</div></div></div>
+          <div class="ii"><div class="ic b">🔧</div><div><div class="it">Refazer a campanha Performance Max do Google</div><div class="id">Com otimização do Merchant Center em paralelo.</div></div></div>
+          <div class="ii"><div class="ic b">📊</div><div><div class="it">Expansão de público (Meta + TikTok)</div><div class="id">Afinar ao máximo o público atual e então abrir para novos públicos e categorias.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><div class="sn">05</div><div>
+        <div class="sey">Depende da Plaka</div>
+        <div class="st">Pontos de atenção</div>
+        <div class="sd">Itens que destravam as próximas entregas — nenhum urgente, todos com caminho definido.</div>
+      </div></div>
+      <div class="list">
+        <div class="ii"><div class="ic a">🎟️</div><div><div class="it">Definir as 2 campanhas promocionais da semana</div><div class="id">Cupom, brinde ou flash sale, pela equipe interna (que tem a visão de coleção, estoque e margem). Primeira leva: <b>até 31/08</b>; depois, toda sexta.</div><span class="ev a">Aguardando Plaka</span></div></div>
+        <div class="ii"><div class="ic a">📋</div><div><div class="it">Validar o planejamento dos fluxos de e-mail</div><div class="id">Carrinho abandonado + raspadinha — assim que enviarmos o documento.</div><span class="ev a">Aguardando Plaka</span></div></div>
+        <div class="ii"><div class="ic a">✅</div><div><div class="it">Aprovar o Manual de Identidade Visual</div><div class="id">É o que passa a valer o SLA de 72h para produção de e-mail.</div><span class="ev a">Aguardando Plaka</span></div></div>
+        <div class="ii"><div class="ic a">🧵</div><div><div class="it">Enviar os temas de e-mail marketing da semana</div><div class="id">Para alimentar o backlog e o calendário sazonal.</div><span class="ev a">Aguardando Plaka</span></div></div>
+        <div class="ii"><div class="ic a">📦</div><div><div class="it">Confirmar a chegada das raspadinhas físicas</div><div class="id">Pré-requisito para ligar a automação de cashback.</div><span class="ev a">Aguardando Plaka</span></div></div>
+        <div class="ii"><div class="ic a">🎬</div><div><div class="it">Revisar a lista de anúncios do TikTok Shop</div><div class="id">Remover vídeos com menores, em paralelo à checagem com o consultor.</div><span class="ev a">Aguardando Plaka</span></div></div>
+      </div>
+
+      <div class="close">
+        <div class="ct">Para fechar</div>
+        <p>As frentes que você priorizou — <b>carrinho abandonado, cashback, e-mail marketing e identidade visual da marca</b> — estão todas ativas e avançando em paralelo, sem tirar o pé do tráfego, que segue melhorando (ROAS do Meta de 2,06 em julho para 3,78 na janela mais recente).</p>
+        <p>Nas próximas semanas o foco é colocar no ar as automações de carrinho e cashback, aprovar o manual de identidade e entrar firme no Google Ads — o canal de maior retorno da conta.</p>
+        <p>Este relatório passa a ser <b>semanal</b>. Qualquer ajuste de prioridade, é só falar: estamos à disposição para atender a Plaka no ritmo que o momento pede.</p>
+      </div>
+    </section>
+
+    <div class="foot">
+      V4 Company · Customer Success · Plaka Acessórios · Meta + TikTok + Google Ads + E-mail Marketing<br>
+      Atualizado em 28/08/2026 · Rafael Falcão — Customer Success Manager
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var tabs=[document.getElementById('tab-resumo'),document.getElementById('tab-completo')];
+  var panels={'tab-resumo':document.getElementById('panel-resumo'),'tab-completo':document.getElementById('panel-completo')};
+  function select(tab){
+    tabs.forEach(function(t){
+      var on=(t===tab);
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      panels[t.id].hidden=!on;
+    });
+    tab.focus();
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        select(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]);
+      }
+    });
+  });
+  var jump=document.getElementById('jump-completo');
+  if(jump){jump.addEventListener('click',function(){select(document.getElementById('tab-completo'));});}
+})();
+</script>
+</body>
+</html>
